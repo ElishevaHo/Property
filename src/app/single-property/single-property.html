@@ -1,0 +1,52 @@
+<div class="details-container">
+  <div class="action-bar">
+    <button [routerLink]="['/']" class="btn-back">→ חזור לרשימה</button>
+  </div>
+
+  @if (property) {
+    <div class="property-sheet">
+      <div class="header-section">
+        <h1>{{ property.street }} {{ property.house_number }}, {{ property.city }}</h1>
+        <div class="badge-row">
+          <span class="badge type">{{ property.PropertyType }}</span>
+          <span class="badge status">{{ property.PropertyStatus }}</span>
+        </div>
+      </div>
+
+      <div class="main-grid">
+        <div class="gallery-container">
+          @if (property.photos_and_videos) {
+            <img [src]="property.photos_and_videos" alt="Property Image">
+          } @else {
+            <div class="no-image">אין תמונה זמינה</div>
+          }
+        </div>
+
+        <div class="info-panel">
+          <div class="price-box">
+            <span class="label">מחיר מבוקש:</span>
+            <span class="price-value">₪{{ property.price?.toLocaleString() }}</span>
+          </div>
+
+          <div class="specs-list">
+            <div class="spec-item"><strong>מספר חדרים:</strong> {{ property.number_of_rooms }}</div>
+            <div class="spec-item"><strong>שטח:</strong> {{ property.property_size }} מ"ר</div>
+            <div class="spec-item"><strong>קומה:</strong> {{ property.total_floors }}</div>
+            <div class="spec-item"><strong>כיוון אוויר:</strong> {{ property.AirDirection }}</div>
+            <div class="spec-item"><strong>נוף פתוח:</strong> {{ property.open_view ? 'יש' : 'אין' }}</div>
+            <div class="spec-item"><strong> תאריך</strong> {{ property.date_up_to_sale }}</div>
+          </div>
+
+          @if (property.Features) {
+            <div class="features-section">
+              <h3>תכונות נוספות:</h3>
+              <p class="features-text">{{ property.Features }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="loader">מתחבר לשרת ושולף נתונים...</div>
+  }
+</div>

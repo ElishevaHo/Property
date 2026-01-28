@@ -1,0 +1,25 @@
+<div class="container">
+  <h1>רשימת נכסים למכירה</h1>
+  <button class="btn btn-primary" routerLink="/add-property">
+  פרסום נכס חדש
+</button>
+
+  <div class="property-grid">
+    @for (item of properties; track $index) {
+      <div class="card" [routerLink]="['/property-details', item.PropertyID]" style="cursor: pointer;">  
+        <h3>{{ item.street }} {{ item.house_number }}, {{ item.city }}</h3>
+        <p><strong>מחיר:</strong> {{item.price}}</p>
+        <p><strong>מספר חדרים:</strong> {{ item.number_of_rooms }}</p>
+        <p><strong>קומה:</strong> {{ item.total_floors }}</p>
+        <p><strong>נוף פתוח:</strong> {{ item.open_view ? 'יש' : 'אין' }}</p>
+        
+        @if (item.photos_and_videos) {
+          <img [src]="item.photos_and_videos" alt="Property Image" width="200">
+        }
+      </div>
+    } @empty {
+      <p>טוען נתונים מהשרת... (או שאין נכסים להצגה)</p>
+    }
+  </div>
+</div>
+<app-filter-bar (onFilterChange)="updateProperties($event)"></app-filter-bar>
